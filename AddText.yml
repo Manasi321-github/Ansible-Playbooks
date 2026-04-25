@@ -1,0 +1,14 @@
+---
+- name: Create file and add text to it
+  hosts: localhost
+
+  tasks:
+  - name: Create a file
+    file:
+      path: /tmp/george
+      state: touch
+
+  - name: Add text to this file
+    blockinfile:
+      path: /tmp/george
+      block: George is the main character of Seinfeld show
