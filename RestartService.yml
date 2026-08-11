@@ -1,0 +1,9 @@
+---
+- name: Restart Apache service
+  hosts: webservers
+  become: true
+  tasks:
+    - name: Restart Apache
+      systemd:
+        name: httpd
+        state: restarted

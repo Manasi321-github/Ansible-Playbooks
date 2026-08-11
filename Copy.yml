@@ -1,0 +1,13 @@
+---
+- name: Copying file from local host to remote host
+  hosts: all
+
+  tasks:
+  - name: Copying a file
+    become: true
+    copy:
+      src: /home/mkausadikar/some.cfg
+      dest: /tmp
+      owner: mkausadikar
+      group: mkausadikar
+      mode: 0644

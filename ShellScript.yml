@@ -1,0 +1,7 @@
+---
+- name: Run shell script on remote client
+  hosts: all
+
+  tasks:
+  - name: Run shell script
+    shell: "/home/mkausadikar/createfile.sh"

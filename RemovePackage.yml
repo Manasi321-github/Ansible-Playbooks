@@ -1,0 +1,9 @@
+---
+- name: Remove a package
+  hosts: all
+  become: true
+  tasks:
+    - name: Remove telnet package
+      yum:
+        name: telnet
+        state: absent

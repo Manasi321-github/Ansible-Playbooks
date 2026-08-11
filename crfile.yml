@@ -1,0 +1,32 @@
+---
+- name: Create and remove file
+  hosts: all
+
+  tasks:
+  - name: Create a directory
+    file:
+      path: /tmp/seinfeld
+      owner: mkausadikar
+      group: mkausadikar
+      mode: 770
+      state: directory
+
+  - name: create a file in that directory
+    file:
+      path: /tmp/seinfeld/jerry
+      state: touch
+
+  - name: stat the new file jerry
+    stat:
+      path: /tmp/seinfeld/jerry
+    register: jf
+
+  - name: show result
+    debug:
+      msg: File status and attributes {{ jf }}
+
+  - name: delete that file
+    file:
+      path: /tmp/seinfeld/jerry
+      state: absent
+
